@@ -2,9 +2,7 @@ use crate::lms::{LmsClient, Mode, Shuffle};
 use log::{debug, info};
 use std::{collections::HashMap, convert::TryFrom, result, time::Duration};
 use zbus::{
-    Connection, connection, fdo, interface,
-    object_server::InterfaceRef,
-    zvariant::{ObjectPath, Value},
+    Connection, ObjectPath, Variant, connection, fdo, interface, object_server::InterfaceRef,
 };
 
 /// Start the DBus server for a given player and expose an MPRIS interface for it. This interface
@@ -24,10 +22,10 @@ pub async fn start_dbus_server(
     };
 
     const MPRIS_OBJECT_PATH: &str = "/org/mpris/MediaPlayer2";
-    let connection = connection::Builder::session()?
-        .name(format!("org.mpris.MediaPlayer2.{}", player_name))?
-        .serve_at(MPRIS_OBJECT_PATH, MprisRoot {})?
-        .serve_at(MPRIS_OBJECT_PATH, player)?
+    let connection = connection::Builder::session()
+        .name(format!("org.mpris.MediaPlayer2.{}", player_name))
+        .serve_at(MPRIS_OBJECT_PATH, MprisRoot {})
+        .serve_at(MPRIS_OBJECT_PATH, player)
         .build()
         .await?;
 
@@ -234,7 +232,7 @@ impl MprisPlayer {
         Ok(shuffle == Shuffle::Songs)
     }
     #[zbus(property)]
-    async fn metadata(&self) -> result::Result<HashMap<String, Value<'_>>, fdo::Error> {
+    async fn metadata(&self) -> result::Result<HashMap<String, Variant<'_>>, fdo::Error> {
         debug!("MprisPlayer::metadata");
         let track_count = self
             .client
