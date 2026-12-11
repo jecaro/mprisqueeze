@@ -73,5 +73,5 @@ $ systemctl --user start mprisqueeze
 [crates]: https://crates.io/crates/mprisqueeze
 [playerctl]: https://github.com/altdesktop/playerctl
 [squeezelite]: https://github.com/ralph-irving/squeezelite
-[status-png]: https://github.com/jecaro/mprisqueeze/workflows/CI/badge.svg
-[status]: https://github.com/jecaro/mprisqueeze/actions
+[status-png]: https://github.com/jecaro/mprisqueeze/actions/workflows/nix-build.yml/badge.svg
+[status]: https://github.com/jecaro/mprisqueeze/actions/workflows/nix-build.yml
